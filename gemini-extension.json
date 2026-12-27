@@ -1,8 +1,0 @@
-{
-  "name": "goozali-jobs",
-  "version": "1.0.1",
-  "description": "Search open tech jobs in Israel from Goozali: by role, city, level and work mode, with links to apply.",
-  "mcpServers": {
-    "goozali-jobs": { "httpUrl": "https://goozali.com/api/v1/mcp" }
-  }
-}

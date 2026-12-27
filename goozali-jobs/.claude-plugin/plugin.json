@@ -6,7 +6,7 @@
   "homepage": "https://goozali.com",
   "license": "MIT",
   "keywords": ["jobs", "israel", "tech jobs", "careers", "job search"],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://goozali.com/developers",
   "supportUrl": "https://goozali.com/contact",
   "privacyPolicyUrl": "https://goozali.com/privacy",

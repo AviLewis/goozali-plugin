@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "goozali-jobs",
-      "source": "./",
+      "source": "./goozali-jobs",
       "description": "Search open tech jobs in Israel from Goozali: by role, city, level and work mode, with links to apply."
     }
   ]

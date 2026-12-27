@@ -1,0 +1,12 @@
+{
+  "name": "goozali",
+  "owner": { "name": "Goozali" },
+  "description": "Goozali's plugins for Claude.",
+  "plugins": [
+    {
+      "name": "goozali-jobs",
+      "source": "./",
+      "description": "Search open tech jobs in Israel from Goozali: by role, city, level and work mode, with links to apply."
+    }
+  ]
+}

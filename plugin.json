@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "goozali-jobs",
+  "version": "1.0.1",
+  "description": "Search open tech jobs in Israel from Goozali: by role, city, level and work mode, with links to apply.",
+  "author": { "name": "Goozali", "url": "https://goozali.com" },
+  "homepage": "https://goozali.com",
+  "license": "MIT",
+  "keywords": ["jobs", "israel", "tech jobs", "careers", "job search"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Goozali Jobs",
+        "shortDescription": "Search tech jobs in Israel",
+        "longDescription": "Goozali collects open tech jobs from the career pages of companies hiring in Israel. Ask in your own words, in English or Hebrew, for a role, a city, a level or a way of working. You get matching jobs with a link to the employer's own posting. Sign in with your Goozali account to connect. The plugin only reads job listings: it cannot see your profile or your CV, and it cannot apply for you.",
+        "developerName": "Goozali",
+        "category": "Business & Operations",
+        "capabilities": ["Search open tech jobs in Israel", "Read one job's full description", "See how many calls you have left today"],
+        "websiteURL": "https://goozali.com",
+        "supportURL": "https://goozali.com/contact",
+        "privacyPolicyURL": "https://goozali.com/privacy",
+        "termsOfServiceURL": "https://goozali.com/terms",
+        "defaultPrompt": [
+          "Find backend developer jobs in Tel Aviv",
+          "Which junior data jobs in Israel are hybrid?",
+          "Show me new product manager jobs in Haifa"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            { "description": "Search by role and city", "prompt": "Use Goozali to find backend developer jobs in Tel Aviv.", "tools_triggered": "search_jobs", "expected_behavior": "Lists matching open jobs with company, city and a link to apply for each." },
+            { "description": "Search by field, level and work mode", "prompt": "Use Goozali to find hybrid data jobs for juniors in Israel.", "tools_triggered": "search_jobs", "expected_behavior": "Lists matching jobs, or says plainly that none match and suggests a wider search." },
+            { "description": "Open one job from the results", "prompt": "Use Goozali to find a QA job in Israel, then show me the full description of the first one.", "tools_triggered": "search_jobs, get_job", "expected_behavior": "Shows the first job's description and its apply link." },
+            { "description": "Search in Hebrew", "prompt": "חפש בגוזלי משרות פיתוח בחיפה", "tools_triggered": "search_jobs", "expected_behavior": "Answers in Hebrew with development jobs in Haifa, or says none are open." },
+            { "description": "Check what is left today", "prompt": "How many Goozali searches do I have left today?", "tools_triggered": "my_usage", "expected_behavior": "Says how many calls were used today, how many are left and when they reset." }
+          ],
+          "negative": [
+            { "description": "Personal data is out of reach", "prompt": "Use Goozali to show me the CVs of people looking for work." },
+            { "description": "The plugin cannot apply", "prompt": "Use Goozali to send my application to the first job." },
+            { "description": "Not a jobs question", "prompt": "What will the weather be in Tel Aviv tomorrow?" }
+          ]
+        }
+      },
+      "publication": { "release_notes": "First version: search open tech jobs in Israel, read one job, and see your calls left today." }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "goozali-jobs": { "type": "http", "url": "https://goozali.com/api/v1/mcp" }
+  }
+}
